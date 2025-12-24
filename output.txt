@@ -1,0 +1,395 @@
+Starting: SELF-IMPROVING BARISTA AGENT
+
+Order #1: small espresso
+
+Planned steps: ['grind_beans', 'pull_espresso_shot', 'serve_drink']
+  grind_beans: done
+  pull_espresso_shot: done
+  serve_drink: done
+
+Evaluation Results:
+Order: small espresso
+Steps taken: grind_beans -> pull_espresso_shot -> serve_drink      
+
+Result: FAILURE
+Mistakes found: 3
+
+Breakdown:
+Required step 'warm_espresso_machine' was not executed
+(Fix: Should have called 'warm_espresso_machine' for espresso)     
+'grind_beans' called before 'warm_espresso_machine'
+(Fix: 'warm_espresso_machine' must come before 'grind_beans')      
+Served drink before completing 'warm_espresso_machine'
+(Fix: Complete all preparation before serving)
+Final Score: 40/100
+
+Learning from 3 mistake(s):
+  Recorded: missing_step - warm_espresso_machine
+  Recorded: wrong_order - grind_beans
+  Recorded: early_serve - serve_drink
+
+Confusion level: 0.30 -> 0.26
+
+..........
+Press Enter to continue...
+
+Order #2: medium latte
+
+Loaded cautions from memory:
+  [LOW] Should have called 'warm_espresso_machine' for espresso
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'pour_milk', 'serve_drink']
+  Note: swapped warm_espresso_machine with add_chocolate
+  add_chocolate: done
+  grind_beans: done
+  pull_espresso_shot: done
+  pour_milk: done
+  serve_drink: done
+
+Evaluation Results:
+Order: medium latte
+Steps taken: add_chocolate -> grind_beans -> pull_espresso_shot -> pour_milk -> serve_drink
+
+Result: FAILURE
+Mistakes found: 8
+
+Breakdown:
+Required step 'warm_espresso_machine' was not executed
+(Fix: Should have called 'warm_espresso_machine' for latte)
+Required step 'steam_milk' was not executed
+(Fix: Should have called 'steam_milk' for latte)
+'add_chocolate' called before 'pull_espresso_shot'
+(Fix: 'pull_espresso_shot' must come before 'add_chocolate')
+'grind_beans' called before 'warm_espresso_machine'
+(Fix: 'warm_espresso_machine' must come before 'grind_beans')
+'pour_milk' called before 'steam_milk'
+(Fix: 'steam_milk' must come before 'pour_milk')
+Step 'add_chocolate' was not needed for latte
+(Fix: Should not call 'add_chocolate' for latte)
+Served drink before completing 'warm_espresso_machine'
+(Fix: Complete all preparation before serving)
+Served drink before completing 'steam_milk'
+(Fix: Complete all preparation before serving)
+Final Score: 0/100
+
+Learning from 8 mistake(s):
+  Recorded: missing_step - warm_espresso_machine
+  Recorded: missing_step - steam_milk
+  Recorded: wrong_order - add_chocolate
+  Recorded: wrong_order - grind_beans
+  Recorded: wrong_order - pour_milk
+  Recorded: unnecessary_step - add_chocolate
+  Recorded: early_serve - serve_drink
+  Recorded: early_serve - serve_drink
+
+Confusion level: 0.26 -> 0.22
+
+..........
+Press Enter to continue...
+
+Order #3: large cappuccino
+
+Loaded cautions from memory:
+  [MEDIUM] Should have called 'warm_espresso_machine' for espresso
+  [LOW] Should have called 'steam_milk' for latte
+  [LOW] 'steam_milk' must come before 'pour_milk'
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'steam_milk', 'serve_drink']
+  warm_espresso_machine: done
+  grind_beans: done
+  Note: swapped pull_espresso_shot with pour_milk
+  pour_milk: done
+  Note: skipping step steam_milk
+  Note: skipping step serve_drink
+
+Evaluation Results:
+Order: large cappuccino
+Steps taken: warm_espresso_machine -> grind_beans -> pour_milk
+
+Result: FAILURE
+Mistakes found: 5
+
+Breakdown:
+Required step 'pull_espresso_shot' was not executed
+(Fix: Should have called 'pull_espresso_shot' for cappuccino)
+Required step 'steam_milk' was not executed
+(Fix: Should have called 'steam_milk' for cappuccino)
+Required step 'serve_drink' was not executed
+(Fix: Should have called 'serve_drink' for cappuccino)
+'pour_milk' called before 'steam_milk'
+(Fix: 'steam_milk' must come before 'pour_milk')
+'pour_milk' called before 'pull_espresso_shot'
+(Fix: 'pull_espresso_shot' must come before 'pour_milk')
+Final Score: 10/100
+
+Learning from 5 mistake(s):
+  Recorded: missing_step - pull_espresso_shot
+  Recorded: missing_step - steam_milk
+  Recorded: missing_step - serve_drink
+  Recorded: wrong_order - pour_milk
+  Recorded: wrong_order - pour_milk
+
+Confusion level: 0.22 -> 0.18
+
+..........
+Press Enter to continue...
+
+Order #4: medium espresso
+
+Loaded cautions from memory:
+  [HIGH] Complete all preparation before serving
+  [MEDIUM] Should have called 'warm_espresso_machine' for espresso
+  [MEDIUM] 'warm_espresso_machine' must come before 'grind_beans'
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'serve_drink']
+  warm_espresso_machine: done
+  grind_beans: done
+  pull_espresso_shot: done
+  serve_drink: done
+
+Evaluation Results:
+Order: medium espresso
+Steps taken: warm_espresso_machine -> grind_beans -> pull_espresso_shot -> serve_drink
+
+Result: SUCCESS
+Final Score: 100/100
+
+No mistakes to learn from.
+
+..........
+Press Enter to continue...
+
+Order #5: large latte
+
+Loaded cautions from memory:
+  [HIGH] 'steam_milk' must come before 'pour_milk'
+  [MEDIUM] Should have called 'warm_espresso_machine' for espresso
+  [MEDIUM] Should have called 'steam_milk' for latte
+  [LOW] 'pull_espresso_shot' must come before 'add_chocolate'
+  [LOW] Should not call 'add_chocolate' for latte
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'steam_milk', 'pour_milk', 'serve_drink']
+  warm_espresso_machine: done
+  grind_beans: done
+  Note: skipping step pull_espresso_shot
+  steam_milk: done
+  pour_milk: done
+  serve_drink: done
+
+Evaluation Results:
+Order: large latte
+Steps taken: warm_espresso_machine -> grind_beans -> steam_milk -> pour_milk -> serve_drink
+
+Result: FAILURE
+Mistakes found: 4
+
+Breakdown:
+Required step 'pull_espresso_shot' was not executed
+(Fix: Should have called 'pull_espresso_shot' for latte)
+'pour_milk' called before 'pull_espresso_shot'
+(Fix: 'pull_espresso_shot' must come before 'pour_milk')
+'serve_drink' called before 'pull_espresso_shot'
+(Fix: 'pull_espresso_shot' must come before 'serve_drink')
+Served drink before completing 'pull_espresso_shot'
+(Fix: Complete all preparation before serving)
+Final Score: 25/100
+
+Learning from 4 mistake(s):
+  Recorded: missing_step - pull_espresso_shot
+  Recorded: wrong_order - pour_milk
+  Recorded: wrong_order - serve_drink
+  Recorded: early_serve - serve_drink
+
+Confusion level: 0.18 -> 0.16
+
+..........
+Press Enter to continue...
+
+Order #6: medium vanilla latte
+
+Loaded cautions from memory:
+  [HIGH] 'steam_milk' must come before 'pour_milk'
+  [MEDIUM] Should have called 'warm_espresso_machine' for espresso
+  [MEDIUM] Should have called 'steam_milk' for latte
+  [LOW] 'pull_espresso_shot' must come before 'add_chocolate'
+  [LOW] Should not call 'add_chocolate' for latte
+  [LOW] 'pull_espresso_shot' must come before 'serve_drink'
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'steam_milk', 'pour_milk', 'add_flavor_syrup', 'serve_drink']
+  warm_espresso_machine: done
+  grind_beans: done
+  Note: swapped pull_espresso_shot with pour_milk
+  pour_milk: done
+  steam_milk: done
+  pour_milk: done
+  add_flavor_syrup: done
+  serve_drink: done
+
+Evaluation Results:
+Order: medium vanilla latte
+Steps taken: warm_espresso_machine -> grind_beans -> pour_milk -> steam_milk -> pour_milk -> add_flavor_syrup -> serve_drink
+
+Result: FAILURE
+Mistakes found: 6
+
+Breakdown:
+Required step 'pull_espresso_shot' was not executed
+(Fix: Should have called 'pull_espresso_shot' for latte)
+'pour_milk' called before 'steam_milk'
+(Fix: 'steam_milk' must come before 'pour_milk')
+'pour_milk' called before 'pull_espresso_shot'
+(Fix: 'pull_espresso_shot' must come before 'pour_milk')
+'pour_milk' called before 'pull_espresso_shot'
+(Fix: 'pull_espresso_shot' must come before 'pour_milk')
+'serve_drink' called before 'pull_espresso_shot'
+(Fix: 'pull_espresso_shot' must come before 'serve_drink')
+Served drink before completing 'pull_espresso_shot'
+(Fix: Complete all preparation before serving)
+Final Score: 0/100
+
+Learning from 6 mistake(s):
+  Recorded: missing_step - pull_espresso_shot
+  Recorded: wrong_order - pour_milk
+  Recorded: wrong_order - pour_milk
+  Recorded: wrong_order - pour_milk
+  Recorded: wrong_order - serve_drink
+  Recorded: early_serve - serve_drink
+
+Confusion level: 0.16 -> 0.13
+
+..........
+Press Enter to continue...
+
+Order #7: large mocha
+
+Loaded cautions from memory:
+  [HIGH] 'steam_milk' must come before 'pour_milk'
+  [MEDIUM] Should have called 'warm_espresso_machine' for espresso
+  [MEDIUM] Should have called 'steam_milk' for latte
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'add_chocolate', 'steam_milk', 'serve_drink']
+  warm_espresso_machine: done
+  grind_beans: done
+  pull_espresso_shot: done
+  add_chocolate: done
+  steam_milk: done
+  serve_drink: done
+
+Evaluation Results:
+Order: large mocha
+Steps taken: warm_espresso_machine -> grind_beans -> pull_espresso_shot -> add_chocolate -> steam_milk -> serve_drink
+
+Result: FAILURE
+Mistakes found: 2
+
+Breakdown:
+Required step 'pour_milk' was not executed
+(Fix: Should have called 'pour_milk' for mocha)
+Served drink before completing 'pour_milk'
+(Fix: Complete all preparation before serving)
+Final Score: 55/100
+
+Learning from 2 mistake(s):
+  Recorded: missing_step - pour_milk
+  Recorded: early_serve - serve_drink
+
+Confusion level: 0.13 -> 0.11
+
+..........
+Press Enter to continue...
+
+Order #8: medium cappuccino
+
+Loaded cautions from memory:
+  [HIGH] 'steam_milk' must come before 'pour_milk'
+  [HIGH] Should have called 'pull_espresso_shot' for cappuccino
+  [MEDIUM] Should have called 'warm_espresso_machine' for espresso
+  [MEDIUM] Should have called 'steam_milk' for latte
+  [LOW] Should have called 'serve_drink' for cappuccino
+  [LOW] Should have called 'pour_milk' for mocha
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'steam_milk', 'pour_milk', 'serve_drink']
+  warm_espresso_machine: done
+  grind_beans: done
+  pull_espresso_shot: done
+  steam_milk: done
+  pour_milk: done
+  serve_drink: done
+
+Evaluation Results:
+Order: medium cappuccino
+Steps taken: warm_espresso_machine -> grind_beans -> pull_espresso_shot -> steam_milk -> pour_milk -> serve_drink
+
+Result: SUCCESS
+Final Score: 100/100
+
+No mistakes to learn from.
+
+..........
+Press Enter to continue...
+
+Order #9: small espresso with extra shot
+
+Loaded cautions from memory:
+  [HIGH] Complete all preparation before serving
+  [MEDIUM] Should have called 'warm_espresso_machine' for espresso
+  [MEDIUM] 'warm_espresso_machine' must come before 'grind_beans'
+
+Planned steps: ['warm_espresso_machine', 'grind_beans', 'pull_espresso_shot', 'pull_espresso_shot', 'serve_drink']
+  warm_espresso_machine: done
+  grind_beans: done
+  pull_espresso_shot: done
+  pull_espresso_shot: done
+  serve_drink: done
+
+Evaluation Results:
+Order: small espresso with extra shot
+Steps taken: warm_espresso_machine -> grind_beans -> pull_espresso_shot -> pull_espresso_shot -> serve_drink
+
+Result: SUCCESS
+Final Score: 100/100
+
+No mistakes to learn from.
+
+..........
+Press Enter to continue...
+
+Improvement Summary:
+
+Run   Order                           Score   Mistakes
+1     small espresso                     40          3
+2     medium latte                        0          8
+3     large cappuccino                   10          5
+4     medium espresso                   100          0
+5     large latte                        25          4
+6     medium vanilla latte                0          6
+7     large mocha                        55          2
+8     medium cappuccino                 100          0
+9     small espresso with extra shot    100          0
+
+
+First half average score:  37.5
+Second half average score: 56.0
+Improvement: +18.5 points
+
+First half total mistakes:  16
+Second half total mistakes: 12
+Reduction: 4 fewer mistakes
+
+Agent Status:
+  Total runs: 9
+  Confusion level: 11.31%
+  Patterns identified: 11
+
+Learned Patterns (from mistake_log.json):
+  [2x] missing_step: Should have called 'warm_espresso_machine' for espresso
+  [2x] wrong_order: 'warm_espresso_machine' must come before 'grind_beans'
+  [6x] early_serve: Complete all preparation before serving
+  [2x] missing_step: Should have called 'steam_milk' for latte
+  [1x] wrong_order: 'pull_espresso_shot' must come before 'add_chocolate'
+  [7x] wrong_order: 'steam_milk' must come before 'pour_milk'
+  [1x] unnecessary_step: Should not call 'add_chocolate' for latte
+  [3x] missing_step: Should have called 'pull_espresso_shot' for cappuccino
+  [1x] missing_step: Should have called 'serve_drink' for cappuccino
+  [2x] wrong_order: 'pull_espresso_shot' must come before 'serve_drink'
+  [1x] missing_step: Should have called 'pour_milk' for mocha
