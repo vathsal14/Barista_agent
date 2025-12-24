@@ -8,6 +8,9 @@ sequence of actions to prepare each drink.
 # Running the Demo
 python main.py
 
+## Output 
+present in `output.txt`
+
 ### What the agent is expected to do
 The agent acts as an AI Barista. Its goal is to fulfill coffee orders by executing the correct sequence of technical steps. It starts with no knowledge and a high "confusion level" making random skips/swaps, but it learns from the feedback of an Evaluator to achieve a 100/100 success rate over repeated runs.
 
@@ -51,3 +54,4 @@ This project uses a Mistake-Driven Feedback Loop:
 
 Language: Python 3.x
 Framework: Vanilla Python (Standard Libraries + Dataclasses)
+
