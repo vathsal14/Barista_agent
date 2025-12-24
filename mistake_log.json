@@ -1,0 +1,346 @@
+{
+  "mistakes": [
+    {
+      "timestamp": "2025-12-24T11:10:21.551683",
+      "order_type": "espresso",
+      "mistake_type": "missing_step",
+      "description": "Required step 'warm_espresso_machine' was not executed",
+      "step_involved": "warm_espresso_machine",
+      "expected_behavior": "Should have called 'warm_espresso_machine' for espresso",
+      "run_id": 1
+    },
+    {
+      "timestamp": "2025-12-24T11:10:21.580988",
+      "order_type": "espresso",
+      "mistake_type": "wrong_order",
+      "description": "'grind_beans' called before 'warm_espresso_machine'",
+      "step_involved": "grind_beans",
+      "expected_behavior": "'warm_espresso_machine' must come before 'grind_beans'",
+      "run_id": 1
+    },
+    {
+      "timestamp": "2025-12-24T11:10:21.583847",
+      "order_type": "espresso",
+      "mistake_type": "early_serve",
+      "description": "Served drink before completing 'warm_espresso_machine'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "Complete all preparation before serving",
+      "run_id": 1
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.751233",
+      "order_type": "latte",
+      "mistake_type": "missing_step",
+      "description": "Required step 'warm_espresso_machine' was not executed",
+      "step_involved": "warm_espresso_machine",
+      "expected_behavior": "Should have called 'warm_espresso_machine' for latte",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.780184",
+      "order_type": "latte",
+      "mistake_type": "missing_step",
+      "description": "Required step 'steam_milk' was not executed",
+      "step_involved": "steam_milk",
+      "expected_behavior": "Should have called 'steam_milk' for latte",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.783601",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'add_chocolate' called before 'pull_espresso_shot'",
+      "step_involved": "add_chocolate",
+      "expected_behavior": "'pull_espresso_shot' must come before 'add_chocolate'",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.795271",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'grind_beans' called before 'warm_espresso_machine'",
+      "step_involved": "grind_beans",
+      "expected_behavior": "'warm_espresso_machine' must come before 'grind_beans'",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.799846",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'pour_milk' called before 'steam_milk'",
+      "step_involved": "pour_milk",
+      "expected_behavior": "'steam_milk' must come before 'pour_milk'",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.811625",
+      "order_type": "latte",
+      "mistake_type": "unnecessary_step",
+      "description": "Step 'add_chocolate' was not needed for latte",
+      "step_involved": "add_chocolate",
+      "expected_behavior": "Should not call 'add_chocolate' for latte",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.816207",
+      "order_type": "latte",
+      "mistake_type": "early_serve",
+      "description": "Served drink before completing 'warm_espresso_machine'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "Complete all preparation before serving",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:24.818447",
+      "order_type": "latte",
+      "mistake_type": "early_serve",
+      "description": "Served drink before completing 'steam_milk'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "Complete all preparation before serving",
+      "run_id": 2
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.314007",
+      "order_type": "cappuccino",
+      "mistake_type": "missing_step",
+      "description": "Required step 'pull_espresso_shot' was not executed",
+      "step_involved": "pull_espresso_shot",
+      "expected_behavior": "Should have called 'pull_espresso_shot' for cappuccino",
+      "run_id": 3
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.333773",
+      "order_type": "cappuccino",
+      "mistake_type": "missing_step",
+      "description": "Required step 'steam_milk' was not executed",
+      "step_involved": "steam_milk",
+      "expected_behavior": "Should have called 'steam_milk' for cappuccino",
+      "run_id": 3
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.348809",
+      "order_type": "cappuccino",
+      "mistake_type": "missing_step",
+      "description": "Required step 'serve_drink' was not executed",
+      "step_involved": "serve_drink",
+      "expected_behavior": "Should have called 'serve_drink' for cappuccino",
+      "run_id": 3
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.379697",
+      "order_type": "cappuccino",
+      "mistake_type": "wrong_order",
+      "description": "'pour_milk' called before 'steam_milk'",
+      "step_involved": "pour_milk",
+      "expected_behavior": "'steam_milk' must come before 'pour_milk'",
+      "run_id": 3
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.384973",
+      "order_type": "cappuccino",
+      "mistake_type": "wrong_order",
+      "description": "'pour_milk' called before 'pull_espresso_shot'",
+      "step_involved": "pour_milk",
+      "expected_behavior": "'pull_espresso_shot' must come before 'pour_milk'",
+      "run_id": 3
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.865903",
+      "order_type": "latte",
+      "mistake_type": "missing_step",
+      "description": "Required step 'pull_espresso_shot' was not executed",
+      "step_involved": "pull_espresso_shot",
+      "expected_behavior": "Should have called 'pull_espresso_shot' for latte",
+      "run_id": 5
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.878147",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'pour_milk' called before 'pull_espresso_shot'",
+      "step_involved": "pour_milk",
+      "expected_behavior": "'pull_espresso_shot' must come before 'pour_milk'",
+      "run_id": 5
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.884684",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'serve_drink' called before 'pull_espresso_shot'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "'pull_espresso_shot' must come before 'serve_drink'",
+      "run_id": 5
+    },
+    {
+      "timestamp": "2025-12-24T11:10:25.897847",
+      "order_type": "latte",
+      "mistake_type": "early_serve",
+      "description": "Served drink before completing 'pull_espresso_shot'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "Complete all preparation before serving",
+      "run_id": 5
+    },
+    {
+      "timestamp": "2025-12-24T11:10:26.798347",
+      "order_type": "latte",
+      "mistake_type": "missing_step",
+      "description": "Required step 'pull_espresso_shot' was not executed",
+      "step_involved": "pull_espresso_shot",
+      "expected_behavior": "Should have called 'pull_espresso_shot' for latte",
+      "run_id": 6
+    },
+    {
+      "timestamp": "2025-12-24T11:10:26.834359",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'pour_milk' called before 'steam_milk'",
+      "step_involved": "pour_milk",
+      "expected_behavior": "'steam_milk' must come before 'pour_milk'",
+      "run_id": 6
+    },
+    {
+      "timestamp": "2025-12-24T11:10:26.851276",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'pour_milk' called before 'pull_espresso_shot'",
+      "step_involved": "pour_milk",
+      "expected_behavior": "'pull_espresso_shot' must come before 'pour_milk'",
+      "run_id": 6
+    },
+    {
+      "timestamp": "2025-12-24T11:10:26.880849",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'pour_milk' called before 'pull_espresso_shot'",
+      "step_involved": "pour_milk",
+      "expected_behavior": "'pull_espresso_shot' must come before 'pour_milk'",
+      "run_id": 6
+    },
+    {
+      "timestamp": "2025-12-24T11:10:26.899936",
+      "order_type": "latte",
+      "mistake_type": "wrong_order",
+      "description": "'serve_drink' called before 'pull_espresso_shot'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "'pull_espresso_shot' must come before 'serve_drink'",
+      "run_id": 6
+    },
+    {
+      "timestamp": "2025-12-24T11:10:26.948897",
+      "order_type": "latte",
+      "mistake_type": "early_serve",
+      "description": "Served drink before completing 'pull_espresso_shot'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "Complete all preparation before serving",
+      "run_id": 6
+    },
+    {
+      "timestamp": "2025-12-24T11:10:27.231576",
+      "order_type": "mocha",
+      "mistake_type": "missing_step",
+      "description": "Required step 'pour_milk' was not executed",
+      "step_involved": "pour_milk",
+      "expected_behavior": "Should have called 'pour_milk' for mocha",
+      "run_id": 7
+    },
+    {
+      "timestamp": "2025-12-24T11:10:27.263919",
+      "order_type": "mocha",
+      "mistake_type": "early_serve",
+      "description": "Served drink before completing 'pour_milk'",
+      "step_involved": "serve_drink",
+      "expected_behavior": "Complete all preparation before serving",
+      "run_id": 7
+    }
+  ],
+  "patterns": {
+    "missing_step_warm_espresso_machine": {
+      "pattern_id": "missing_step_warm_espresso_machine",
+      "mistake_type": "missing_step",
+      "trigger_context": "all espresso drinks",
+      "occurrence_count": 2,
+      "last_seen": "2025-12-24T11:10:24.751233",
+      "correction_hint": "Should have called 'warm_espresso_machine' for espresso"
+    },
+    "wrong_order_grind_beans": {
+      "pattern_id": "wrong_order_grind_beans",
+      "mistake_type": "wrong_order",
+      "trigger_context": "espresso orders",
+      "occurrence_count": 2,
+      "last_seen": "2025-12-24T11:10:24.795271",
+      "correction_hint": "'warm_espresso_machine' must come before 'grind_beans'"
+    },
+    "early_serve_serve_drink": {
+      "pattern_id": "early_serve_serve_drink",
+      "mistake_type": "early_serve",
+      "trigger_context": "espresso orders",
+      "occurrence_count": 6,
+      "last_seen": "2025-12-24T11:10:27.263919",
+      "correction_hint": "Complete all preparation before serving"
+    },
+    "missing_step_steam_milk": {
+      "pattern_id": "missing_step_steam_milk",
+      "mistake_type": "missing_step",
+      "trigger_context": "milk-based drinks",
+      "occurrence_count": 2,
+      "last_seen": "2025-12-24T11:10:25.333773",
+      "correction_hint": "Should have called 'steam_milk' for latte"
+    },
+    "wrong_order_add_chocolate": {
+      "pattern_id": "wrong_order_add_chocolate",
+      "mistake_type": "wrong_order",
+      "trigger_context": "latte orders",
+      "occurrence_count": 1,
+      "last_seen": "2025-12-24T11:10:24.783601",
+      "correction_hint": "'pull_espresso_shot' must come before 'add_chocolate'"
+    },
+    "wrong_order_pour_milk": {
+      "pattern_id": "wrong_order_pour_milk",
+      "mistake_type": "wrong_order",
+      "trigger_context": "milk-based drinks",
+      "occurrence_count": 7,
+      "last_seen": "2025-12-24T11:10:26.880849",
+      "correction_hint": "'steam_milk' must come before 'pour_milk'"
+    },
+    "unnecessary_step_add_chocolate": {
+      "pattern_id": "unnecessary_step_add_chocolate",
+      "mistake_type": "unnecessary_step",
+      "trigger_context": "latte orders",
+      "occurrence_count": 1,
+      "last_seen": "2025-12-24T11:10:24.811625",
+      "correction_hint": "Should not call 'add_chocolate' for latte"
+    },
+    "missing_step_pull_espresso_shot": {
+      "pattern_id": "missing_step_pull_espresso_shot",
+      "mistake_type": "missing_step",
+      "trigger_context": "cappuccino orders",
+      "occurrence_count": 3,
+      "last_seen": "2025-12-24T11:10:26.798347",
+      "correction_hint": "Should have called 'pull_espresso_shot' for cappuccino"
+    },
+    "missing_step_serve_drink": {
+      "pattern_id": "missing_step_serve_drink",
+      "mistake_type": "missing_step",
+      "trigger_context": "cappuccino orders",
+      "occurrence_count": 1,
+      "last_seen": "2025-12-24T11:10:25.348809",
+      "correction_hint": "Should have called 'serve_drink' for cappuccino"
+    },
+    "wrong_order_serve_drink": {
+      "pattern_id": "wrong_order_serve_drink",
+      "mistake_type": "wrong_order",
+      "trigger_context": "latte orders",
+      "occurrence_count": 2,
+      "last_seen": "2025-12-24T11:10:26.899936",
+      "correction_hint": "'pull_espresso_shot' must come before 'serve_drink'"
+    },
+    "missing_step_pour_milk": {
+      "pattern_id": "missing_step_pour_milk",
+      "mistake_type": "missing_step",
+      "trigger_context": "milk-based drinks",
+      "occurrence_count": 1,
+      "last_seen": "2025-12-24T11:10:27.231576",
+      "correction_hint": "Should have called 'pour_milk' for mocha"
+    }
+  }
+}
